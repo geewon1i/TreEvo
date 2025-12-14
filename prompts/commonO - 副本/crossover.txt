@@ -1,0 +1,13 @@
+{user_generator}
+
+[Crossover]
+Crossover refer to two thought trees and generate a new thought tree that synthesizes reasoning components from both parents while maintaining overall coherence.
+
+[Parent tree 1]
+{parent_tree_1}
+
+[Parent tree 2]
+{parent_tree_2}
+
+[Improved tree]
+Please write a new tree structure according to Crossover. Output tree only and enclose your code with txt code block: ```txt ... ```.

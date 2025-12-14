@@ -1,0 +1,7 @@
+[Seed example]
+
+Below is a seed factor tree that is known to be a valid and reasonable starting point:
+
+{seed_tree}
+
+You may use this seed tree as inspiration, but you are encouraged to explore variations and new structures beyond this example.

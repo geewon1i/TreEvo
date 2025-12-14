@@ -1,0 +1,8 @@
+High-level guidance for CSI 300 alpha discovery:
+
+- It is useful to combine price dynamics (e.g. short-term vs long-term trends) with liquidity or volatility measures.
+- Different time horizons (short, medium, long) can capture complementary behaviors of stocks.
+- Cross-sectional ranking, normalization, or z-scoring often helps stabilize signals across the universe.
+- Nonlinear interactions between features (e.g. trend x volatility, liquidity x reversal) can produce novel signals.
+
+These are only broad ideas. They are NOT strict rules. You are free to explore any structure allowed by the DSL.

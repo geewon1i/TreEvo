@@ -1,0 +1,89 @@
+def heuristics_v2(df):
+    # Ensure the input has the required columns
+    required_cols = {'open', 'high', 'low', 'close', 'amount', 'volume'}
+    if not required_cols.issubset(df.columns):
+        raise ValueError("Input DataFrame must contain: open, high, low, close, amount, volume")
+
+    df = df.copy()
+    epsilon = 1e-8
+
+    # --- Intraday Price Structure ---
+    # Directional Efficiency
+    directional_efficiency = (df['close'] - df['open']) / (df['high'] - df['low'] + epsilon)
+
+    # Closing Bias
+    closing_bias = (df['close'] - df['low']) - (df['high'] - df['close'])
+
+    # Gap-Drift Composite
+    gap_drift = (df['open'] - df['close'].shift(1)) + (df['close'] - df['open'])
+
+    # --- Short-Term Price Dynamics (≤3 days) ---
+    # Sign Persistence (last 2 days including today)
+    sign_returns = np.sign(df['close'] - df['open'])
+    sign_persistence_2 = (sign_returns == sign_returns.shift(1)).astype(int)
+    sign_persistence_3 = (sign_persistence_2 & (sign_returns == sign_returns.shift(2))).astype(int)
+    sign_persistence = sign_persistence_2 + sign_persistence_3  # additive score
+
+    # Price Acceleration (2nd difference)
+    price_acceleration = df['close'] - 2 * df['close'].shift(1) + df['close'].shift(2)
+
+    # Confirmed Breakout
+    rolling_high_3 = df['high'].shift(1).rolling(window=3, min_periods=1).max()
+    breakout_condition = (df['close'] > rolling_high_3) & (df['volume'] > df['volume'].shift(1))
+    confirmed_breakout = breakout_condition.astype(int)
+
+    # --- Volume–Amount Signals ---
+    # Avg Trade Size Change
+    avg_trade_size = df['amount'] / (df['volume'] + epsilon)
+    avg_trade_size_change = avg_trade_size - avg_trade_size.shift(1)
+
+    # Direction-Aligned Volume
+    direction_aligned_volume = df['volume'] * np.where(df['close'] > df['open'], 1, -1)
+
+    # Local Volume Spike
+    vol_prev1 = df['volume'].shift(1)
+    vol_prev2 = df['volume'].shift(2)
+    local_volume_spike = (df['volume'] > vol_prev1) & (df['volume'] > vol_prev2)
+    local_volume_spike = local_volume_spike.astype(int)
+
+    # --- Regime-Aware Logic ---
+    # Volatility Expansion Signal
+    daily_range = df['high'] - df['low']
+    prev_range = daily_range.shift(1)
+    volatility_expansion = np.where(daily_range > prev_range, df['close'] - df['open'], 0.0)
+
+    # Selling Climax
+    lower_tail = df['low'] + 0.1 * (df['high'] - df['low'])
+    selling_climax_cond = (
+        (df['close'] <= lower_tail) &
+        (df['volume'] > df['volume'].shift(1)) &
+        (df['close'] < df['close'].shift(1))
+    )
+    selling_climax = selling_climax_cond.astype(int)
+
+    # Quiet Accumulation
+    quiet_accumulation_cond = (
+        (daily_range < prev_range) &
+        (df['close'] > df['open']) &
+        (df['amount'] > df['amount'].shift(1))
+    )
+    quiet_accumulation = quiet_accumulation_cond.astype(int)
+
+    # --- Combine into a single interpretable factor ---
+    # Use additive combination of signed and Boolean signals
+    factor = (
+        directional_efficiency +
+        closing_bias / (daily_range + epsilon) +
+        gap_drift / (daily_range + epsilon) +
+        sign_persistence +
+        price_acceleration / (df['close'].shift(2) + epsilon) +
+        2 * confirmed_breakout +
+        avg_trade_size_change / (avg_trade_size.shift(1) + epsilon) +
+        direction_aligned_volume / (df['volume'].rolling(5).mean() + epsilon) +
+        local_volume_spike +
+        volatility_expansion / (daily_range + epsilon) -
+        2 * selling_climax +
+        quiet_accumulation
+    )
+
+    return factor

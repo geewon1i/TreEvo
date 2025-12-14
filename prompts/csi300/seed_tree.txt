@@ -1,0 +1,22 @@
+```txt
+Liquidity-Adjusted Short-Term Reversal Factor
+├── Construct short-term reversal signal
+│   ├── Compute yesterday's close-to-open return
+│   │   ├── Use yesterday's Close price as reference
+│   │   └── Use today's Open price to measure overnight move
+│   └── Take the negative of the overnight return
+│       └── Capture reversal: prefer stocks with recent overnight losses
+├── Adjust signal by trading activity
+│   ├── Compute a 5-day average of daily trading volume or amount for each stock
+│   └── Strengthen the reversal signal for more liquid stocks
+└── Filter by medium-term trend and volatility
+    ├── Measure a 20-day price trend
+    │   ├── Compare current Close price with its 20-day moving average
+    │   └── Identify whether the stock is in a strong uptrend or downtrend
+    ├── Measure a 20-day intraday volatility level
+    │   └── Use the average High-Low range over the past 20 days
+    └── Down-weight the reversal signal when
+        ├── the medium-term trend is very strong (avoid fighting strong trends)
+        └── or volatility is extremely high (reduce exposure in unstable periods)
+
+```

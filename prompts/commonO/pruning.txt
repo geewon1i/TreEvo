@@ -1,0 +1,24 @@
+{user_generator}
+
+[Pruning]
+Pruning simplifies a parent tree by removing redundant or low-value components.
+The goal is to create a more concise, interpretable, and stable structure while keeping its fundamental logic.
+
+[Parent tree]
+{parent_tree}
+
+[Exploration hints (optional)]
+The guidance below is OPTIONAL and should not limit creative pruning choices.
+Use them only if they help you identify unnecessary complexity or simplify the structure.
+{reflection}
+
+[Improved tree]
+Please generate ONE pruned tree that:
+- Removes noisy, repetitive, or overly complex subtrees.
+- Retains the core reasoning idea or signal.
+- May reorder or slightly restructure components if it improves clarity.
+- Should remain non-trivial and structurally meaningful (do not collapse into a trivial constant or single raw feature unless clearly justified by the DSL).
+
+Output:
+Only output the pruned tree in the required tree format, and enclose it with a txt code block:
+```txt ... ```.

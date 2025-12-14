@@ -1,0 +1,74 @@
+You are an expert quantitative analyst.
+Given daily (open, high, low, close) prices, amount, and volume, your task is to generate a novel and interpretable alpha factor that can help predict future stock returns.
+
+Please write a Python function named {func_name}_v2 that computes this factor.
+Output code only, and enclose your answer in a Python code block: 
+```python ... ```.
+
+Required behavior (very important)
+
+The generated function MUST follow all rules below:
+
+1. Return type = pandas Series
+Must return one 1D pandas Series aligned with df.index.
+Must NOT return DataFrame, to_frame(), or df[["col"]].
+
+2. No look-ahead bias
+Use only information available at or before time t.
+Strictly forbid:
+shift(-1), shift(-2)
+future slicing / future indexing
+any operation that leaks future data.
+
+3. Missing value handling
+Do NOT use fillna(method='ffill') or fillna(method='bfill').
+Use the modern forms:
+series.ffill()
+series.bfill()
+When using pct_change, explicitly write:
+pct_change(fill_method=None).
+
+4. Clean NaN / inf before return
+Always apply:f
+factor = factor.astype(float)
+factor.replace([np.inf, -np.inf], np.nan, inplace=True)
+factor.ffill(inplace=True)
+factor.bfill(inplace=True)
+factor.fillna(0.0, inplace=True)
+
+5. Factor logic
+
+Use only columns inside df (open, high, low, close, volume, amount).
+Use vectorized operations; avoid slow apply unless necessary.
+Required template (follow this structure)
+import numpy as np
+import pandas as pd
+
+def {func_name}_v2(df: pd.DataFrame) -> pd.Series:
+    close = df["close"].astype(float)
+    open_ = df["open"].astype(float)
+    high = df["high"].astype(float)
+    low = df["low"].astype(float)
+    volume = df.get("volume", pd.Series(index=df.index, dtype=float)).astype(float)
+    amount = df.get("amount", pd.Series(index=df.index, dtype=float)).astype(float)
+
+    # Pre-clean inputs
+    close.ffill(inplace=True); open_.ffill(inplace=True)
+    high.ffill(inplace=True);  low.ffill(inplace=True)
+    volume.ffill(inplace=True); amount.ffill(inplace=True)
+
+    # -----------------------------
+    # Construct the alpha factor
+    # Replace the line below with your own logic:
+    factor = ...
+    # -----------------------------
+
+    factor = factor.reindex(df.index)
+
+    factor = factor.astype(float)
+    factor.replace([np.inf, -np.inf], np.nan, inplace=True)
+    factor.ffill(inplace=True)
+    factor.bfill(inplace=True)
+    factor.fillna(0.0, inplace=True)
+
+    return factor

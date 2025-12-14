@@ -1,0 +1,41 @@
+You are given two related alpha factor trees sampled from the same evolutionary search run.
+
+[Problem description]
+{problem_desc}
+
+[Tree DSL / factor language]
+{tree_desc}
+
+[Tree A: higher validation performance]
+{better_tree}
+
+[Tree B: lower validation performance]
+{worse_tree}
+
+Background:
+- These two trees can come from different evolutionary operations.
+- In some cases, A and B may be a parent–child pair (e.g., mutation or pruning of a single parent).
+- In other cases, A may be one of two parents and B may be a child produced by crossover between two parents.
+- You DO NOT need to guess the exact operation; only treat them as two closely related alternatives for the same prediction task.
+
+Your task:
+1. Exploration hotspots:
+   - Briefly describe which conceptual themes or patterns appear in both trees.
+   - Indicate if any theme seems already heavily explored or repeatedly appearing along the search trajectory.
+
+2. Novel directions:
+   - Propose several conceptually different ideas, features, or transformations that have NOT been clearly explored by these two trees.
+   - Focus on new directions that could lead to diverse and complementary signals.
+
+3. Diversity encouragement:
+   - Suggest a few ways that future child trees (from crossover with two parents, or from single-parent mutation/pruning) can increase structural and conceptual diversity.
+
+Important:
+- Do NOT give hard constraints or prohibitions.
+- Do NOT say “must not use X” or “avoid Y”.
+- Only provide high-level hints that expand the search space.
+- Do NOT output any factor tree or code; output only meta-level guidance.
+
+Output:
+- A short paragraph summarizing the comparison.
+- A bullet list of exploration directions and diversity suggestions.

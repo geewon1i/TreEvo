@@ -1,0 +1,27 @@
+The function receives a pandas DataFrame `df` with columns:
+{open, high, low, close, volume, amount}, indexed by date.
+
+The function must compute a factor as a **pandas Series** aligned with df.index and **return it as `factor`**.
+
+==================== Required ====================
+
+1. **Return a pd.Series**
+   - Output must be a pandas Series named `factor`.
+   - Index must equal df.index.
+
+2. **Do NOT create DataFrames**
+   - Do not use pd.DataFrame(), do not assign df["factor"] = ...
+   - Only produce and return a Series.
+
+3. **Use pandas / numpy vectorized ops**
+   - Use Series methods: rolling, shift, pct_change, abs, clip, cummin, cummax, etc.
+   - Use numpy vector ops: np.log1p, np.tanh, np.sign, etc.
+
+4. **Do NOT use:**
+   - math.* on Series (math.log, math.sqrt, etc.)
+   - float(series), int(series)
+   - ndarray methods after .values (numpy arrays have no rolling/cummin)
+   - Converting Series → numpy unless using numpy vector ops only.
+
+
+Only return a clean pandas Series. No DataFrames, no scalar math, no .values for pandas ops.

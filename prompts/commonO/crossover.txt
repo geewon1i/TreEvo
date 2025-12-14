@@ -1,0 +1,31 @@
+{user_generator}
+
+[Crossover]
+Crossover refers to synthesizing reasoning components from both parent trees, but it should NOT simply merge or copy them.
+You are encouraged to create a structurally novel tree that draws inspiration from the parents while exploring new combinations, operators, or subtrees.
+
+[Parent tree 1]
+{parent_tree_1}
+
+[Parent tree 2]
+{parent_tree_2}
+
+[Exploration hints (optional)]
+The following suggestions are OPTIONAL meta-level hints produced by an external reflection process.
+They are NOT strict rules. You may use them as inspiration, partially follow them, or ignore them if you can produce a more creative, diverse, or robust structure.
+{reflection}
+
+[Improved tree]
+Please generate ONE child tree that:
+- May inherit useful components or ideas from the parents.
+- Introduces meaningful new variations, such as:
+  - Recombining subtrees in new ways.
+  - Replacing operators or sub-expressions.
+  - Adding or removing branches.
+  - Exploring fresh structural patterns.
+- Does NOT simply copy a parent tree.
+- Respects the given DSL.
+
+Output:
+Only output the child tree in the required tree format, and enclose it with a txt code block:
+```txt ... ```.

@@ -1,0 +1,10 @@
+{user_generator}
+
+[Pruning]
+Pruning simplifies a thought tree by removing redundant or unnecessary components, producing a more concise thought that retains the core reasoning idea.
+
+[Parent tree]
+{parent_tree}
+
+[Improved tree]
+Please write a new tree structure according to Pruning. Output tree only and enclose your code with txt code block: ```txt ... ```.

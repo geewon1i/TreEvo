@@ -1,0 +1,2 @@
+You are an expert in the domain of Quantitative Analysis. Given (open, high, low, close) prices, amount and volume, your task is to a generate novel and interpretable alpha factor that could help predict future stock returns.
+Please write a function `{func_name}_v2`, according to the thought tree. Output code only and enclose your code with Python code block: ```python ... ```.

@@ -1,0 +1,17 @@
+You are designing alpha factors for the following prediction task:
+
+[Problem description]
+{problem_desc}
+
+[Tree DSL / factor language]
+{tree_desc}
+
+Your task:
+- Propose tree-structured alpha factors that follow the DSL above.
+- Use meaningful financial signals and transformations consistent with the problem description.
+- Aim for novel, structurally diverse, and reasonably interpretable expressions.
+
+Output:
+- Only output ONE factor tree.
+- The tree must be written strictly in the given DSL format.
+- Do not add explanations or comments around the tree.

@@ -1,0 +1,4 @@
+The function must return a pd.Series named factor with the same index as close.
+Do not create a new DataFrame or assign columns. Just compute a Series and return factor.
+
+def heuristics_v{version}(df: pd.DataFrame) -> pd.Series:

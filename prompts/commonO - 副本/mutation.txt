@@ -1,0 +1,10 @@
+{user_generator}
+
+[Mutation]
+Mutation transforms a thought tree into a new thought tree by introducing changes that making it largely different from the Parent tree.
+
+[Parent tree]
+{parent_tree}
+
+[Improved tree]
+Please write a new tree structure according to Mutation. Output tree only and enclose your code with txt code block: ```txt ... ```.

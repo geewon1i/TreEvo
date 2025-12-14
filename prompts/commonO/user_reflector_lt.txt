@@ -1,0 +1,32 @@
+You are maintaining a growing notebook of design heuristics for tree-structured alpha factors.
+
+[Problem description]
+{problem_desc}
+
+[Existing heuristics so far]
+{prior_reflection}
+
+[New short-term reflections from the latest iterations]
+{new_reflection}
+
+Your task:
+1. Long-term diversity patterns:
+   - Identify conceptual clusters that have appeared frequently across generations.
+   - Highlight important spaces that still seem under-explored.
+
+2. Opportunity mapping:
+   - Propose broad areas of the search space worth exploring more deeply.
+   - Suggest high-level transformations or combinations that could bring more novelty.
+
+3. Evolution heuristics:
+   - Suggest how crossover, mutation, and pruning can be guided to produce more variation and structural diversity, without enforcing strict rules.
+
+Important:
+- Do NOT give prohibitions or “avoid X” style instructions.
+- Do NOT prescribe fixed templates for factor trees.
+- ONLY provide soft, meta-level guidance for expanding the exploratory frontier.
+- Never output a concrete factor tree.
+
+Output:
+- A concise list of bullet points named "Updated Design Heuristics".
+- Keep the total number of bullet points under 20.

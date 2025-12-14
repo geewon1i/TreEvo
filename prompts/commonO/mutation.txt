@@ -1,0 +1,29 @@
+{user_generator}
+
+[Mutation]
+Mutation transforms a parent tree into a NEW tree.
+The mutation should introduce non-trivial structural changes, not just tiny edits.
+The goal is to explore the search space broadly while maintaining overall coherence.
+
+[Parent tree]
+{parent_tree}
+
+[Exploration hints (optional)]
+The following guidelines are OPTIONAL and serve only as inspiration.
+They MUST NOT restrict exploration. You may choose to follow them, modify them, or completely ignore them.
+{reflection}
+
+[Improved tree]
+Please generate ONE mutated tree that:
+- Preserves some useful functional idea from the parent, BUT
+- Introduces significant modifications, such as:
+  - Replacing entire subtrees.
+  - Altering operators or compositions.
+  - Adding or removing branches.
+  - Changing the overall structure in a meaningful way.
+- Encourages diversity and exploration.
+- Does NOT need to be "better" according to any heuristic — novelty is valuable.
+
+Output:
+Only output the new mutated tree in the required tree format, and enclose it with a txt code block:
+```txt ... ```.
